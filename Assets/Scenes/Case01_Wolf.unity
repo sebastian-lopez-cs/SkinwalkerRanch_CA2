@@ -6112,7 +6112,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 745567563}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: Retry
+        m_MethodName: NextCase
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6901,7 +6901,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &712932693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7158,6 +7158,7 @@ MonoBehaviour:
   gameOverPanel: {fileID: 2025871622}
   victoryPanel: {fileID: 1782395800}
   evidence: {fileID: 1720968056}
+  nightInvestigation: {fileID: 0}
   player: {fileID: 1442479588}
   farmhouseExit: {fileID: 446253078}
 --- !u!4 &745567564
@@ -22928,7 +22929,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: PLAY AGAIN
+  m_text: NEXT CASE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -24191,7 +24192,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1782395801
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24806,7 +24807,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2025871623
 RectTransform:
   m_ObjectHideFlags: 0

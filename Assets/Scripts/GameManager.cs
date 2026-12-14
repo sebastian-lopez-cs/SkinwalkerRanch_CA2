@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverPanel;
     public GameObject victoryPanel;
     public EvidencePickup evidence;
+    public NightInvestigation nightInvestigation;
     public Transform player;
     public Collider2D farmhouseExit;
 
@@ -25,7 +26,7 @@ public class GameManager : MonoBehaviour
         if (gameEnded)
             return;
 
-        if (wolf.PlayerCaught)
+        if (wolf != null && wolf.isActiveAndEnabled && wolf.PlayerCaught)
         {
             GameOver();
             return;
@@ -35,7 +36,7 @@ public class GameManager : MonoBehaviour
             Keyboard.current != null &&
             Keyboard.current.eKey.wasPressedThisFrame)
         {
-            if (evidence.Collected)
+            if (nightInvestigation != null ? nightInvestigation.AllCollected : evidence != null && evidence.Collected)
                 Victory();
             else
                 Debug.Log("Evidence required");
@@ -65,10 +66,18 @@ public class GameManager : MonoBehaviour
         );
     }
 
+    public void NextCase()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Case02_TheLights");
+    }
+
     public void ReturnToMenu()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
     }
 }
+
+
 
