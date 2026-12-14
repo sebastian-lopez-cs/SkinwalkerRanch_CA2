@@ -5,6 +5,13 @@ public class WolfMovement : MonoBehaviour
     public float speed = 2f;
     public float restTime = 1f;
 
+    public Transform player;
+    public float detectionRadius = 3f;
+    public float chaseSpeed = 4f;
+    public float catchDistance = 0.65f;
+
+    public bool PlayerCaught { get; private set; }
+
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private int currentPoint;
@@ -30,6 +37,48 @@ public class WolfMovement : MonoBehaviour
         {
             animator.SetBool("isMoving", false);
             return;
+        }
+
+        if (PlayerCaught)
+            return;
+
+        if (animator.GetBool("hasKilled") && player != null)
+        {
+            Vector2 playerPosition = player.position;
+
+            bool insidePen =
+                playerPosition.x >= 12f &&
+                playerPosition.x <= 16f &&
+                playerPosition.y >= -6f &&
+                playerPosition.y <= 0f;
+
+            float distance = Vector2.Distance(
+                transform.position, playerPosition
+            );
+
+            if (insidePen && distance <= detectionRadius)
+            {
+                if (distance <= catchDistance)
+                {
+                    PlayerCaught = true;
+                    animator.SetBool("isMoving", false);
+                    Debug.Log("Player caught by wolf");
+                    return;
+                }
+
+                animator.SetBool("isMoving", true);
+
+                spriteRenderer.flipX =
+                    playerPosition.x < transform.position.x;
+
+                transform.position = Vector2.MoveTowards(
+                    transform.position,
+                    playerPosition,
+                    chaseSpeed * Time.deltaTime
+                );
+
+                return;
+            }
         }
 
         if (restTimer > 0)
@@ -64,3 +113,4 @@ public class WolfMovement : MonoBehaviour
         );
     }
 }
+
