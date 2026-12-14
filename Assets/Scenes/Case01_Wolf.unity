@@ -15899,6 +15899,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1215945813}
   - component: {fileID: 1215945812}
+  - component: {fileID: 1215945815}
+  - component: {fileID: 1215945814}
   m_Layer: 0
   m_Name: Grey_Wolf
   m_TagString: Untagged
@@ -15981,6 +15983,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1215945814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215945811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ba1cc2a78413324998d0b33bf4c30e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WolfMovement
+  speed: 2
+  restTime: 1
+--- !u!95 &1215945815
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215945811}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8714edcdfc5df7b43b72e81a59d36a70, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &1442479588 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1537013274291524409, guid: c1d3814b61e343449a33f8b43115de79, type: 3}
@@ -16136,6 +16174,7 @@ GameObject:
   - component: {fileID: 1722637219}
   - component: {fileID: 1722637218}
   - component: {fileID: 1722637217}
+  - component: {fileID: 1722637220}
   m_Layer: 0
   m_Name: Calf
   m_TagString: Untagged
@@ -16240,6 +16279,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1722637220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1722637216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a256335e91b5cf418df272695add6f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CalfMovement
+  speed: 1.5
+  minX: 12
+  maxX: 16
+  minY: -6
+  maxY: 0
+  minRestTime: 1
+  maxRestTime: 3
 --- !u!1 &2047387028
 GameObject:
   m_ObjectHideFlags: 0
