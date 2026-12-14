@@ -7,6 +7,10 @@ public class PlayerController : MonoBehaviour
     public float crouchSpeed = 2f;
     private bool isCrouching;
 
+    public Collider2D lowFence;
+    private Collider2D playerCollider;
+    private bool passingLowFence;
+
     private Animator animator;
     private Rigidbody2D rb;
     private Vector2 movement;
@@ -15,6 +19,7 @@ public class PlayerController : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        playerCollider = GetComponent<Collider2D>();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -35,17 +40,36 @@ public class PlayerController : MonoBehaviour
     {
         bool isMoving = movement.magnitude > 0;
         animator.SetBool("isMoving", isMoving);
-        animator.SetBool("isCrouching", isCrouching);
+        animator.SetBool("isCrouching", isCrouching || passingLowFence);
     }
 
     void FixedUpdate()
     {
         Vector2 direction = movement.normalized;
-        float currentSpeed = isCrouching ? crouchSpeed : speed;
+        if (lowFence != null && playerCollider != null)
+        {
+            ColliderDistance2D gap =
+                playerCollider.Distance(lowFence);
+
+            bool shouldIgnore = isCrouching ||
+                (passingLowFence && gap.isValid &&
+                 gap.distance <= 0.02f);
+
+            Physics2D.IgnoreCollision(
+                playerCollider, lowFence, shouldIgnore
+            );
+
+            passingLowFence = shouldIgnore;
+        }
+
+        float currentSpeed =
+            (isCrouching || passingLowFence)
+            ? crouchSpeed : speed;
 
         rb.MovePosition(
             rb.position + direction * currentSpeed * Time.fixedDeltaTime
         );
     }
 }
+
 
