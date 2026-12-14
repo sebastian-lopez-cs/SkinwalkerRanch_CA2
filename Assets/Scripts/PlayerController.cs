@@ -5,11 +5,14 @@ public class PlayerController : MonoBehaviour
 {
     public float speed = 5f;
     public float crouchSpeed = 2f;
-    private bool isCrouching;
 
     public Collider2D lowFence;
+    public Collider2D secondLowFence;
+
     private Collider2D playerCollider;
+    private bool isCrouching;
     private bool passingLowFence;
+    private bool passingSecondFence;
 
     private Animator animator;
     private Rigidbody2D rb;
@@ -38,32 +41,41 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        bool isMoving = movement.magnitude > 0;
-        animator.SetBool("isMoving", isMoving);
-        animator.SetBool("isCrouching", isCrouching || passingLowFence);
+        animator.SetBool("isMoving", movement.magnitude > 0);
+
+        animator.SetBool("isCrouching",
+            isCrouching || passingLowFence || passingSecondFence);
+    }
+
+    void CheckFence(Collider2D fence, ref bool passing)
+    {
+        if (fence == null || playerCollider == null)
+        {
+            passing = false;
+            return;
+        }
+
+        ColliderDistance2D gap = playerCollider.Distance(fence);
+
+        bool shouldIgnore = isCrouching ||
+            (passing && gap.isValid && gap.distance <= 0.02f);
+
+        Physics2D.IgnoreCollision(
+            playerCollider, fence, shouldIgnore
+        );
+
+        passing = shouldIgnore;
     }
 
     void FixedUpdate()
     {
+        CheckFence(lowFence, ref passingLowFence);
+        CheckFence(secondLowFence, ref passingSecondFence);
+
         Vector2 direction = movement.normalized;
-        if (lowFence != null && playerCollider != null)
-        {
-            ColliderDistance2D gap =
-                playerCollider.Distance(lowFence);
-
-            bool shouldIgnore = isCrouching ||
-                (passingLowFence && gap.isValid &&
-                 gap.distance <= 0.02f);
-
-            Physics2D.IgnoreCollision(
-                playerCollider, lowFence, shouldIgnore
-            );
-
-            passingLowFence = shouldIgnore;
-        }
 
         float currentSpeed =
-            (isCrouching || passingLowFence)
+            (isCrouching || passingLowFence || passingSecondFence)
             ? crouchSpeed : speed;
 
         rb.MovePosition(
@@ -71,5 +83,3 @@ public class PlayerController : MonoBehaviour
         );
     }
 }
-
-
