@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (gameEnded)
+        if (gameEnded || Time.timeScale == 0f)
             return;
 
         if (wolf != null && wolf.isActiveAndEnabled && wolf.PlayerCaught)
@@ -78,6 +78,7 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 }
+
 
 
 

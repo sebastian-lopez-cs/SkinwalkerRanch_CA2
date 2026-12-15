@@ -4,6 +4,10 @@ using UnityEngine.InputSystem;
 public class EvidencePickup : MonoBehaviour
 {
     public WolfEncounter encounter;
+    public CluePanelController cluePanel;
+
+    [TextArea(3, 8)]
+    public string story;
 
     public bool Collected { get; private set; }
 
@@ -35,6 +39,9 @@ public class EvidencePickup : MonoBehaviour
             spriteRenderer.enabled = false;
 
             Debug.Log("Evidence collected");
+
+            if (cluePanel != null)
+                cluePanel.Show("EVIDENCE DISCOVERED", story);
         }
     }
 
@@ -50,3 +57,4 @@ public class EvidencePickup : MonoBehaviour
             playerNearby = false;
     }
 }
+

@@ -5,6 +5,7 @@ public class ObjectiveHUD : MonoBehaviour
 {
     public WolfEncounter encounter;
     public EvidencePickup evidence;
+    public WarningClue warning;
 
     private TMP_Text objectiveText;
 
@@ -15,20 +16,30 @@ public class ObjectiveHUD : MonoBehaviour
 
     void Update()
     {
-        if (evidence.Collected)
+        bool warningCollected = warning != null && warning.Collected;
+        bool evidenceCollected = evidence != null && evidence.Collected;
+
+        if (warning != null && !warningCollected)
         {
             objectiveText.text =
-                "OBJECTIVE: Return to the farmhouse\nEvidence: 1/1";
+                "OBJECTIVE: Investigate the northwest barn (E)\nClues: 0/2";
         }
-        else if (encounter.EncounterCompleted)
+        else if (evidenceCollected)
         {
             objectiveText.text =
-                "OBJECTIVE: Collect the evidence (E)\nEvidence: 0/1";
+                "OBJECTIVE: Return to the southwest farmhouse (E)\nClues: 2/2";
+        }
+        else if (encounter != null && encounter.EncounterCompleted)
+        {
+            objectiveText.text =
+                "OBJECTIVE: Collect the evidence photo (E)\nClues: 1/2";
         }
         else
         {
             objectiveText.text =
-                "OBJECTIVE: Investigate the cattle enclosure";
+                "OBJECTIVE: Go to the northeast cattle enclosure\n" +
+                "Crouch using SHIFT or C\nClues: 1/2";
         }
     }
 }
+

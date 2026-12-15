@@ -8,6 +8,13 @@ public class NightInvestigation : MonoBehaviour
     public Collider2D barnClue;
     public Collider2D fieldClue;
     public TMP_Text objectiveText;
+    public CluePanelController cluePanel;
+
+    [TextArea(3, 8)]
+    public string barnStory;
+
+    [TextArea(3, 8)]
+    public string fieldStory;
 
     public bool BarnCollected { get; private set; }
     public bool FieldCollected { get; private set; }
@@ -23,7 +30,7 @@ public class NightInvestigation : MonoBehaviour
         fieldClue.gameObject.SetActive(false);
 
         objectiveText.text =
-            "OBJECTIVE: Investigate the barn\nEvidence: 0/2";
+            "OBJECTIVE: Investigate the northwest barn (E)\nClues: 0/2";
     }
 
     void Update()
@@ -43,9 +50,12 @@ public class NightInvestigation : MonoBehaviour
             fieldClue.gameObject.SetActive(true);
 
             objectiveText.text =
-                "OBJECTIVE: Investigate the southeast field\nEvidence: 1/2";
+                "OBJECTIVE: Investigate the southeast field (E)\nClues: 1/2";
 
             Debug.Log("Barn clue collected");
+
+            if (cluePanel != null)
+                cluePanel.Show("INVESTIGATION NOTE", barnStory);
         }
         else if (BarnCollected && !FieldCollected &&
                  fieldClue.OverlapPoint(player.position))
@@ -54,9 +64,14 @@ public class NightInvestigation : MonoBehaviour
             fieldClue.gameObject.SetActive(false);
 
             objectiveText.text =
-                "OBJECTIVE: Return to the farmhouse\nEvidence: 2/2";
+                "OBJECTIVE: Return to the southwest farmhouse (E)\nClues: 2/2";
 
             Debug.Log("Field clue collected");
+
+            if (cluePanel != null)
+                cluePanel.Show("EVIDENCE DISCOVERED", fieldStory);
         }
     }
 }
+
+

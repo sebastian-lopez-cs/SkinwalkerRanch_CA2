@@ -5,6 +5,7 @@ public class WolfEncounter : MonoBehaviour
 {
     public WolfMovement wolf;
     public CalfMovement calf;
+    public WarningClue warning;
 
     public float attackSpeed = 3f;
     public float attackDistance = 0.9f;
@@ -23,6 +24,9 @@ public class WolfEncounter : MonoBehaviour
             Debug.LogError("Assign the wolf and calf.");
             return;
         }
+
+        if (warning != null && !warning.Collected)
+            return;
 
         encounterStarted = true;
         StartCoroutine(PlayEncounter());
@@ -77,4 +81,5 @@ public class WolfEncounter : MonoBehaviour
         wolf.enabled = true;
     }
 }
+
 
