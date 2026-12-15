@@ -3,6 +3,7 @@ using System.Collections;
 
 public class WolfEncounter : MonoBehaviour
 {
+    public AudioSource growlSound;
     public WolfMovement wolf;
     public CalfMovement calf;
     public WarningClue warning;
@@ -68,6 +69,8 @@ public class WolfEncounter : MonoBehaviour
         calfAnimator.SetBool("isMoving", false);
 
         wolfAnimator.SetBool("isAttacking", true);
+        if (growlSound != null)
+            growlSound.Play();
         calfAnimator.SetBool("isDead", true);
 
         EncounterCompleted = true;
@@ -81,5 +84,6 @@ public class WolfEncounter : MonoBehaviour
         wolf.enabled = true;
     }
 }
+
 
 

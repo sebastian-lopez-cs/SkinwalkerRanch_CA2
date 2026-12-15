@@ -4,6 +4,7 @@ using TMPro;
 
 public class NightInvestigation : MonoBehaviour
 {
+    public AudioSource cameraSound;
     public Transform player;
     public Collider2D barnClue;
     public Collider2D fieldClue;
@@ -67,11 +68,14 @@ public class NightInvestigation : MonoBehaviour
                 "OBJECTIVE: Return to the southwest farmhouse (E)\nClues: 2/2";
 
             Debug.Log("Field clue collected");
+        if (cameraSound != null)
+            cameraSound.Play();
 
             if (cluePanel != null)
                 cluePanel.Show("EVIDENCE DISCOVERED", fieldStory);
         }
     }
 }
+
 
 

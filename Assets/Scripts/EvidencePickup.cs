@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class EvidencePickup : MonoBehaviour
 {
+    public AudioSource cameraSound;
     public WolfEncounter encounter;
     public CluePanelController cluePanel;
 
@@ -39,6 +40,8 @@ public class EvidencePickup : MonoBehaviour
             spriteRenderer.enabled = false;
 
             Debug.Log("Evidence collected");
+        if (cameraSound != null)
+            cameraSound.Play();
 
             if (cluePanel != null)
                 cluePanel.Show("EVIDENCE DISCOVERED", story);
@@ -57,4 +60,5 @@ public class EvidencePickup : MonoBehaviour
             playerNearby = false;
     }
 }
+
 
